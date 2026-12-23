@@ -238,11 +238,11 @@
         <div class="value" id="sum-polaris">0</div>
       </div>
       <div class="summary-card">
-        <div class="label" id="lbl-total-pulls">รวมจำนวนสุ่มทั้งหมด (รวมฟรี 10)</div>
-        <div class="value" id="sum-pulls">10.00 ครั้ง</div>
+        <div class="label" id="lbl-total-pulls">รวมจำนวนตั๋วสุ่ม (รวมฟรี 10)</div>
+        <div class="value" id="sum-pulls">10 ครั้ง</div>
       </div>
       <div class="summary-card">
-        <div class="label" id="lbl-avg-cost">เฉลี่ยราคาต่อ 1 สุ่ม (จากแพ็กที่ซื้อ)</div>
+        <div class="label" id="lbl-avg-cost">เฉลี่ยราคาต่อ 1 สุ่ม (ไม่รวมดาวเหนือ)</div>
         <div class="value" id="avg-cost">0.00 ฿</div>
       </div>
     </div>
@@ -274,9 +274,10 @@
 - **ตั๋วฟรีจากกิจกรรม:** 10 สุ่ม
 
 ---
-### 2. กฎของประเภทตั๋ว & VIP Point (เรตมาตรฐาน: 1 ดาวเหนือ = 50 ดาวหมีน้อย, 6 ดาวเหนือ = 1 สุ่ม)
+### 2. กฎการคำนวณ (ไม่แปลงดาวเหนือเป็นสุ่ม)
 - **ตั๋วเงาหิมะ (ตั๋วลีมิต):** ประกอบด้วย [ตั๋วสิบครั้ง·เงาหิมะ] และ [ตราประทับหิมะโปรย] ใช้ได้เฉพาะตู้ "เงาหิมะใต้รอยฝุ่น" เท่านั้น (ไม่หายหลังจบกิจกรรม เก็บไว้ใช้ตอนรีรันได้)
 - **ตั๋วแดง (ตั๋วมาตรฐาน):** ใช้กดข้ามตู้จำกัดเวลาได้ทุกตู้ ไม่มีวันหมดอายุ
+- **ดาวเหนือ (Polaris):** ไม่นำมาคำนวณเป็นจำนวนสุ่ม ให้แสดงเป็นของแถมแยกต่างหาก
 - **VIP Point (คะแนนสมาชิก):** แพ็กเกจในเกมได้รับตามตาราง (฿10=20, ฿150=300, ฿300=600, ฿490=980, ฿830=1,680, ฿990=1,980) ส่วนแพ็กเกจเว็บช็อป VNGGames จะไม่นับรวมเป็นคะแนนสมาชิกในเกม
 
 ---
@@ -287,25 +288,25 @@
 - **ดีลสุดคุ้ม (฿10 / $0.39 | 20 VIP):** ปากกาขนนก x1 (1 สุ่ม), เหรียญออโรรา x5,000, หลงใหล x5 [จำกัด 1]
 
 #### [ดีลพิเศษปีใหม่] (01/01/2027 – 03/01/2027)
-- **ดีลสุดคุ้ม (฿10 / $0.39 | 20 VIP):** ปากกาขนนก x1 (1 สุ่ม), เหรียญออโรรา x24,000, หลงใหล x20 [จำกัด 1] ➔ เฉลี่ย 10.00 บาท/สุ่ม
-- **ตั๋วสิบครั้งรายวัน (฿300 / $9.9 | 600 VIP):** ตั๋วแดงสิบครั้ง x1 (10 สุ่ม) [จำกัดวันละ 1 ครั้ง รวม 2 วัน] ➔ เฉลี่ย 30.00 บาท/สุ่ม
-- **กล่องตั๋วสิบครั้งทรายประกายแสง / ออโรรา / ตรึงใจ (฿490 / $16 | 980 VIP):** ดาวเหนือ x33 (5.5 สุ่ม) + ตั๋วแดงสิบครั้ง x1 (10 สุ่ม) = **15.5 สุ่ม** [จำกัดแบบละ 1 ครั้ง] ➔ เฉลี่ย 31.61 บาท/สุ่ม
+- **ดีลสุดคุ้ม (฿10 / $0.39 | 20 VIP):** ปากกาขนนก x1 (1 สุ่ม), เหรียญออโรรา x24,000, หลงใหล x20 [จำกัด 1]
+- **ตั๋วสิบครั้งรายวัน (฿300 / $9.9 | 600 VIP):** ตั๋วแดงสิบครั้ง x1 (10 สุ่ม) [จำกัดวันละ 1 ครั้ง รวม 2 วัน]
+- **กล่องตั๋วสิบครั้งทรายประกายแสง / ออโรรา / ตรึงใจ (฿490 / $16 | 980 VIP):** ตั๋วแดงสิบครั้ง x1 (10 สุ่ม), ดาวเหนือ x33 [จำกัดแบบละ 1 ครั้ง]
 
 #### [เงาหิมะใต้รอยฝุ่น] (25/12/2026 – 03/01/2027)
-- **กล่องตราประทับหิมะโปรย (฿150 / $4.99 | 300 VIP):** ตราประทับหิมะโปรย x5 (5 สุ่ม) [จำกัด 10 ครั้ง] ➔ เฉลี่ย 30.00 บาท/สุ่ม
-- **ตั๋วสิบครั้งเงาหิมะ·I (฿490 / $16 | 980 VIP):** ดาวเหนือ x33 (5.5 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x1 (10 สุ่ม) + ตราประทับหิมะโปรย x1 (1 สุ่ม) = **16.5 สุ่ม** ➔ เฉลี่ย 29.70 บาท/สุ่ม
-- **ตั๋วสิบครั้งเงาหิมะ·II (฿830 / $25.99 | 1,680 VIP):** *(ปลดล็อกหลังซื้อขั้น I)* ดาวเหนือ x56 (9.33 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x2 (20 สุ่ม) + ตราประทับหิมะโปรย x2 (2 สุ่ม) = **31.33 สุ่ม** ➔ เฉลี่ย 26.49 บาท/สุ่ม
-- **ตั๋วสิบครั้งเงาหิมะ·III (฿990 / $32.99 | 1,980 VIP):** *(ปลดล็อกหลังซื้อขั้น II)* ดาวเหนือ x66 (11 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x3 (30 สุ่ม) + ตราประทับหิมะโปรย x3 (3 สุ่ม) = **44 สุ่ม** ➔ เฉลี่ย 22.50 บาท/สุ่ม
-- **แพ็กเกจเซตอัปเกรด (฿300 / $9.9 | 600 VIP):** ดาวเหนือ x20 (3.33 สุ่ม) + ตรึงใจ x80 + ทรายประกายแสง x500 + เหรียญ x50,000
+- **กล่องตราประทับหิมะโปรย (฿150 / $4.99 | 300 VIP):** ตราประทับหิมะโปรย x5 (5 สุ่ม) [จำกัด 10 ครั้ง]
+- **ตั๋วสิบครั้งเงาหิมะ·I (฿490 / $16 | 980 VIP):** ตั๋วสิบครั้ง·เงาหิมะ x1 (10 สุ่ม) + ตราประทับหิมะโปรย x1 (1 สุ่ม) = **11 สุ่ม**, ดาวเหนือ x33
+- **ตั๋วสิบครั้งเงาหิมะ·II (฿830 / $25.99 | 1,680 VIP):** *(ปลดล็อกหลังซื้อขั้น I)* ตั๋วสิบครั้ง·เงาหิมะ x2 (20 สุ่ม) + ตราประทับหิมะโปรย x2 (2 สุ่ม) = **22 สุ่ม**, ดาวเหนือ x56
+- **ตั๋วสิบครั้งเงาหิมะ·III (฿990 / $32.99 | 1,980 VIP):** *(ปลดล็อกหลังซื้อขั้น II)* ตั๋วสิบครั้ง·เงาหิมะ x3 (30 สุ่ม) + ตราประทับหิมะโปรย x3 (3 สุ่ม) = **33 สุ่ม**, ดาวเหนือ x66
+- **แพ็กเกจเซตอัปเกรด (฿300 / $9.9 | 600 VIP):** ดาวเหนือ x20 + ตรึงใจ x80 + ทรายประกายแสง x500 + เหรียญ x50,000
 
 #### [แพ็กของขวัญเฉพาะเว็บช็อป VNGGames] *(ไม่นับ VIP Point)*
-- **[คริสต์มาสสุขสันต์] (24/12 – 31/12) (฿448 / $16):** ดาวเหนือ x33 (5.5 สุ่ม) + ตั๋วแดงสิบครั้ง x1 (10 สุ่ม) = **15.5 สุ่ม** ➔ เฉลี่ย 28.90 บาท/สุ่ม
-- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 1 (฿2,965 / $99.99):** ดาวเหนือ x216 (36 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x10 (100 สุ่ม) = **136 สุ่ม** ➔ เฉลี่ย 21.80 บาท/สุ่ม
-- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 2 (฿5,929 / $199.99):** ดาวเหนือ x432 (72 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x24 (240 สุ่ม) = **312 สุ่ม** ➔ เฉลี่ย 19.00 บาท/สุ่ม
+- **[คริสต์มาสสุขสันต์] (24/12 – 31/12) (฿448 / $16):** ตั๋วแดงสิบครั้ง x1 (10 สุ่ม), ดาวเหนือ x33
+- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 1 (฿2,965 / $99.99):** ตั๋วสิบครั้ง·เงาหิมะ x10 (100 สุ่ม), ดาวเหนือ x216
+- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 2 (฿5,929 / $199.99):** ตั๋วสิบครั้ง·เงาหิมะ x24 (240 สุ่ม), ดาวเหนือ x432
 
 ---
-### โจทย์ที่ต้องการให้ช่วยคำนวณ (รวมตั๋วฟรี 10 สุ่มแล้ว):
-1. มีงบเติม 1,000 บาท ควรจัดแพ็กเกจไหนให้ได้จำนวนสุ่มคุ้มค่าที่สุด?
+### โจทย์ที่ต้องการให้ช่วยคำนวณ (รวมตั๋วฟรี 10 สุ่มแล้ว, ไม่นับดาวเหนือเป็นสุ่ม):
+1. มีงบเติม 1,000 บาท ควรจัดแพ็กเกจไหนให้ได้จำนวนตั๋วสุ่มคุ้มค่าที่สุด?
 2. ต้องการดันให้ครบ 140 สุ่ม (การันตีแลกตัวเมน) โดยเริ่มจาก 0 โรล (+ ฟรี 10 สุ่ม = ต้องหาเพิ่ม 130 สุ่ม) ต้องเติมแพ็กเกจไหนบ้างตามลำดับขั้นปลดล็อกให้ประหยัดเงินที่สุด?
 3. เปรียบเทียบความคุ้มค่าระหว่างการเหมาเซตบันได I+II+III (฿2,310 | 4,640 VIP) กับการซื้อแพ็กเว็บช็อป 1 (฿2,965 | 0 VIP)</pre>
     </section>
@@ -341,7 +342,7 @@
       document.getElementById('lbl-total-price').textContent = cur === 'THB' ? 'ยอดรวมราคา (THB)' : 'Total Price (USD)';
       document.getElementById('lbl-total-vip').textContent = cur === 'THB' ? 'รวม VIP Point (เฉพาะในเกม)' : 'Total VIP Point (In-Game)';
       document.getElementById('lbl-total-polaris').textContent = cur === 'THB' ? 'รวมดาวเหนือ (Polaris)' : 'Total Polaris';
-      document.getElementById('lbl-avg-cost').textContent = cur === 'THB' ? 'เฉลี่ยราคาต่อ 1 สุ่ม (จากแพ็กที่ซื้อ)' : 'Average USD per Pull';
+      document.getElementById('lbl-avg-cost').textContent = cur === 'THB' ? 'เฉลี่ยราคาต่อ 1 สุ่ม (ไม่รวมดาวเหนือ)' : 'Avg USD/Pull (Excl. Polaris)';
       renderTable();
       updateSummary();
     }
@@ -361,9 +362,9 @@
             <th>จำกัด</th>
             <th>ตั๋วเงาหิมะ (จำกัด)</th>
             <th>ตั๋วแดง (ถาวร)</th>
-            <th>ดาวเหนือ</th>
             <th>รวมสุ่ม (ครั้ง)</th>
             <th>เฉลี่ย บาท/สุ่ม</th>
+            <th>ดาวเหนือแถม</th>
           </tr>`;
       } else {
         thead.innerHTML = `
@@ -378,9 +379,9 @@
             <th>Limit</th>
             <th>Snow Shadow (Limit)</th>
             <th>Permanent Ticket</th>
-            <th>Polaris</th>
             <th>Total Pulls</th>
             <th>Avg USD/Pull</th>
+            <th>Polaris Gain</th>
           </tr>`;
       }
 
@@ -388,11 +389,12 @@
       tbody.innerHTML = '';
       packs.forEach(p => {
         const st = state[p.id];
-        const totalPulls = p.snow + p.perm + (p.polaris / 6);
+        const totalPulls = p.snow + p.perm; // ไม่รวมดาวเหนือ
         const price = currency === 'THB' ? p.thb : p.usd;
-        const avg = (price / totalPulls).toFixed(2);
+        const avgStr = totalPulls > 0
+          ? (currency === 'THB' ? `${(price / totalPulls).toFixed(2)} ฿` : `$${(price / totalPulls).toFixed(2)}`)
+          : '-';
         const priceStr = currency === 'THB' ? `฿${p.thb.toLocaleString()}` : `$${p.usd.toFixed(2)}`;
-        const avgStr = currency === 'THB' ? `${avg} ฿` : `$${avg}`;
         const vipStr = p.vip > 0 ? p.vip.toLocaleString() : `<span class="vip-zero">ไม่นับ (Web)</span>`;
 
         const tr = document.createElement('tr');
@@ -408,9 +410,9 @@
           <td>${p.limit}</td>
           <td>${p.snow}</td>
           <td>${p.perm}</td>
-          <td>${p.polaris}</td>
-          <td><strong>${totalPulls.toFixed(2)}</strong></td>
+          <td><strong>${totalPulls}</strong></td>
           <td>${avgStr}</td>
+          <td>${p.polaris}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -441,7 +443,7 @@
 
     function updateSummary() {
       let sumPrice = 0, sumVip = 0, sumPolaris = 0, paidPulls = 0;
-      const freePulls = parseFloat(document.getElementById('free-pulls').value) || 0;
+      const freePulls = parseInt(document.getElementById('free-pulls').value) || 0;
 
       packs.forEach(p => {
         const st = state[p.id];
@@ -449,7 +451,7 @@
           sumPrice += (currency === 'THB' ? p.thb : p.usd) * st.qty;
           sumVip += p.vip * st.qty;
           sumPolaris += p.polaris * st.qty;
-          paidPulls += (p.snow + p.perm + (p.polaris / 6)) * st.qty;
+          paidPulls += (p.snow + p.perm) * st.qty; // ไม่รวมดาวเหนือ
         }
       });
 
@@ -457,12 +459,12 @@
       const avg = paidPulls > 0 ? (sumPrice / paidPulls).toFixed(2) : '0.00';
 
       document.getElementById('lbl-total-pulls').textContent = currency === 'THB'
-        ? `รวมจำนวนสุ่มทั้งหมด (รวมฟรี ${freePulls})`
+        ? `รวมจำนวนตั๋วสุ่ม (รวมฟรี ${freePulls})`
         : `Total Pulls (incl. ${freePulls} free)`;
       document.getElementById('sum-price').textContent = currency === 'THB' ? `฿${sumPrice.toLocaleString()}` : `$${sumPrice.toFixed(2)}`;
       document.getElementById('sum-vip').textContent = sumVip.toLocaleString();
       document.getElementById('sum-polaris').textContent = sumPolaris.toLocaleString();
-      document.getElementById('sum-pulls').textContent = `${totalPulls.toFixed(2)} ${currency === 'THB' ? 'ครั้ง' : 'pulls'}`;
+      document.getElementById('sum-pulls').textContent = `${totalPulls} ${currency === 'THB' ? 'ครั้ง' : 'pulls'}`;
       document.getElementById('avg-cost').textContent = currency === 'THB' ? `${avg} ฿` : `$${avg}`;
     }
 
