@@ -27,7 +27,6 @@
     }
     .container { max-width: 1380px; margin: 0 auto; }
 
-    /* Header */
     header {
       text-align: center;
       margin-bottom: 24px;
@@ -49,7 +48,6 @@
       font-weight: 500;
     }
 
-    /* Controls */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -98,7 +96,6 @@
       text-align: center;
     }
 
-    /* Summary Cards */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -115,7 +112,6 @@
     .summary-card .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     .summary-card .value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
 
-    /* Table */
     .table-wrap {
       overflow-x: auto;
       background: var(--card);
@@ -123,23 +119,31 @@
       border-radius: 12px;
       margin-bottom: 32px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 1080px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 1120px;
+      table-layout: auto;
+    }
     th, td {
-      padding: 12px 10px;
+      padding: 11px 10px;
       text-align: center;
+      vertical-align: middle;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
     th {
       background: #111827;
       color: #ffffff;
       font-weight: 500;
-      white-space: nowrap;
     }
-    td.left { text-align: left; }
+    td.left { text-align: left; white-space: normal; min-width: 170px; }
+    td.series { text-align: left; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr:hover { background: var(--card-hover); }
     tr.selected { background: var(--selected-bg); }
-    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #111827; }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #111827; vertical-align: middle; }
     .val-badge {
       display: inline-block;
       font-size: 0.74rem;
@@ -151,7 +155,7 @@
     }
     .vip-zero { color: var(--muted); font-size: 0.78rem; }
     .qty-input {
-      width: 52px;
+      width: 54px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -160,7 +164,6 @@
       text-align: center;
     }
 
-    /* Prompt Box */
     .prompt-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -196,7 +199,6 @@
       overflow-y: auto;
       margin: 0;
     }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -247,38 +249,7 @@
 
     <div class="table-wrap">
       <table id="pack-table">
-        <thead>
-          <tr id="table-head-th">
-            <th>ซื้อ</th>
-            <th>จำนวน</th>
-            <th>กลุ่มแพ็กเกจ</th>
-            <th>ชื่อแพ็กเกจ (TH)</th>
-            <th>ราคา (บาท)</th>
-            <th>VIP Point</th>
-            <th>คุ้มค่า (%)</th>
-            <th>จำกัด</th>
-            <th>ตั๋วเงาหิมะ (จำกัด)</th>
-            <th>ตั๋วแดง (ถาวร)</th>
-            <th>ดาวเหนือ</th>
-            <th>รวมสุ่ม (ครั้ง)</th>
-            <th>เฉลี่ย บาท/สุ่ม</th>
-          </tr>
-          <tr id="table-head-en" class="hidden">
-            <th>Buy</th>
-            <th>Qty</th>
-            <th>Package Series</th>
-            <th>Package Name (EN)</th>
-            <th>Price (USD)</th>
-            <th>VIP Point</th>
-            <th>% Value</th>
-            <th>Limit</th>
-            <th>Snow Shadow (Limit)</th>
-            <th>Permanent Ticket</th>
-            <th>Polaris</th>
-            <th>Total Pulls</th>
-            <th>Avg USD/Pull</th>
-          </tr>
-        </thead>
+        <thead id="table-head"></thead>
         <tbody id="table-body"></tbody>
       </table>
     </div>
@@ -306,7 +277,7 @@
 ### 2. กฎของประเภทตั๋ว & VIP Point (เรตมาตรฐาน: 1 ดาวเหนือ = 50 ดาวหมีน้อย, 6 ดาวเหนือ = 1 สุ่ม)
 - **ตั๋วเงาหิมะ (ตั๋วลีมิต):** ประกอบด้วย [ตั๋วสิบครั้ง·เงาหิมะ] และ [ตราประทับหิมะโปรย] ใช้ได้เฉพาะตู้ "เงาหิมะใต้รอยฝุ่น" เท่านั้น (ไม่หายหลังจบกิจกรรม เก็บไว้ใช้ตอนรีรันได้)
 - **ตั๋วแดง (ตั๋วมาตรฐาน):** ใช้กดข้ามตู้จำกัดเวลาได้ทุกตู้ ไม่มีวันหมดอายุ
-- **VIP Point (คะแนนสมาชิก):** แพ็กเกจในเกมได้รับตามตาราง (เช่น ฿10=20, ฿150=300, ฿300=600, ฿490=980, ฿830=1,680, ฿990=1,980) ส่วนแพ็กเกจเว็บช็อป VNGGames จะไม่นับรวมเป็นคะแนนสมาชิกในเกม
+- **VIP Point (คะแนนสมาชิก):** แพ็กเกจในเกมได้รับตามตาราง (฿10=20, ฿150=300, ฿300=600, ฿490=980, ฿830=1,680, ฿990=1,980) ส่วนแพ็กเกจเว็บช็อป VNGGames จะไม่นับรวมเป็นคะแนนสมาชิกในเกม
 
 ---
 ### 3. ฐานข้อมูลแพ็กเกจทั้งหมด (Package Database)
@@ -329,4 +300,183 @@
 
 #### [แพ็กของขวัญเฉพาะเว็บช็อป VNGGames] *(ไม่นับ VIP Point)*
 - **[คริสต์มาสสุขสันต์] (24/12 – 31/12) (฿448 / $16):** ดาวเหนือ x33 (5.5 สุ่ม) + ตั๋วแดงสิบครั้ง x1 (10 สุ่ม) = **15.5 สุ่ม** ➔ เฉลี่ย 28.90 บาท/สุ่ม
-- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป
+- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 1 (฿2,965 / $99.99):** ดาวเหนือ x216 (36 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x10 (100 สุ่ม) = **136 สุ่ม** ➔ เฉลี่ย 21.80 บาท/สุ่ม
+- **[เงาหิมะใต้รอยฝุ่น] เว็บช็อป 2 (฿5,929 / $199.99):** ดาวเหนือ x432 (72 สุ่ม) + ตั๋วสิบครั้ง·เงาหิมะ x24 (240 สุ่ม) = **312 สุ่ม** ➔ เฉลี่ย 19.00 บาท/สุ่ม
+
+---
+### โจทย์ที่ต้องการให้ช่วยคำนวณ (รวมตั๋วฟรี 10 สุ่มแล้ว):
+1. มีงบเติม 1,000 บาท ควรจัดแพ็กเกจไหนให้ได้จำนวนสุ่มคุ้มค่าที่สุด?
+2. ต้องการดันให้ครบ 140 สุ่ม (การันตีแลกตัวเมน) โดยเริ่มจาก 0 โรล (+ ฟรี 10 สุ่ม = ต้องหาเพิ่ม 130 สุ่ม) ต้องเติมแพ็กเกจไหนบ้างตามลำดับขั้นปลดล็อกให้ประหยัดเงินที่สุด?
+3. เปรียบเทียบความคุ้มค่าระหว่างการเหมาเซตบันได I+II+III (฿2,310 | 4,640 VIP) กับการซื้อแพ็กเว็บช็อป 1 (฿2,965 | 0 VIP)</pre>
+    </section>
+  </div>
+
+  <script>
+    const packs = [
+      { id: 'ann-deal', seriesTH: 'ดีลพิเศษแห่งปี', seriesEN: 'Annual Mega Sale', nameTH: 'ดีลสุดคุ้ม (25 ธ.ค.–3 ม.ค.)', nameEN: 'Limited Super Value Deal', thb: 10, usd: 0.39, vip: 20, val: '2400%', limit: 1, snow: 1, perm: 0, polaris: 0 },
+      { id: 'ny-deal', seriesTH: 'ดีลพิเศษปีใหม่', seriesEN: 'New Year Special', nameTH: 'ดีลสุดคุ้ม (1–3 ม.ค.)', nameEN: 'Limited Super Value Deal', thb: 10, usd: 0.39, vip: 20, val: '2400%', limit: 1, snow: 0, perm: 1, polaris: 0 },
+      { id: 'ny-daily10', seriesTH: 'ดีลพิเศษปีใหม่', seriesEN: 'New Year Special', nameTH: 'ตั๋วสิบครั้งรายวัน (1–3 ม.ค.)', nameEN: 'Daily 10-Draw', thb: 300, usd: 9.9, vip: 600, val: '300%', limit: 2, snow: 0, perm: 10, polaris: 0 },
+      { id: 'ny-sand', seriesTH: 'ดีลพิเศษปีใหม่', seriesEN: 'New Year Special', nameTH: 'กล่องตั๋วสิบครั้งทรายประกายแสง', nameEN: '10-Draw Dazzling Sand Gift Box', thb: 490, usd: 16, vip: 980, val: '435%', limit: 1, snow: 0, perm: 10, polaris: 33 },
+      { id: 'ny-aurora', seriesTH: 'ดีลพิเศษปีใหม่', seriesEN: 'New Year Special', nameTH: 'กล่องตั๋วสิบครั้งออโรรา', nameEN: '10-Draw Aurora Gift Box', thb: 490, usd: 16, vip: 980, val: '435%', limit: 1, snow: 0, perm: 10, polaris: 33 },
+      { id: 'ny-heart', seriesTH: 'ดีลพิเศษปีใหม่', seriesEN: 'New Year Special', nameTH: 'กล่องตั๋วสิบครั้งตรึงใจ', nameEN: '10-Draw Loving Heart Gift Box', thb: 490, usd: 16, vip: 980, val: '435%', limit: 1, snow: 0, perm: 10, polaris: 33 },
+      { id: 'snow-seal', seriesTH: 'เงาหิมะใต้รอยฝุ่น', seriesEN: 'Veiled Traces of Snow', nameTH: 'กล่องตราประทับหิมะโปรย', nameEN: 'Floating Snow Seal Gift Box', thb: 150, usd: 4.99, vip: 300, val: '300%', limit: 10, snow: 5, perm: 0, polaris: 0 },
+      { id: 'snow-1', seriesTH: 'เงาหิมะใต้รอยฝุ่น', seriesEN: 'Veiled Traces of Snow', nameTH: 'ตั๋วสิบครั้งเงาหิมะ·I', nameEN: 'Ten-Draw Snow Shadow · I', thb: 490, usd: 16, vip: 980, val: '400%', limit: 1, snow: 11, perm: 0, polaris: 33 },
+      { id: 'snow-2', seriesTH: 'เงาหิมะใต้รอยฝุ่น', seriesEN: 'Veiled Traces of Snow', nameTH: 'ตั๋วสิบครั้งเงาหิมะ·II (ปลดล็อกขั้น I)', nameEN: 'Ten-Draw Snow Shadow · II (Unlock I)', thb: 830, usd: 25.99, vip: 1680, val: '420%', limit: 1, snow: 22, perm: 0, polaris: 56 },
+      { id: 'snow-3', seriesTH: 'เงาหิมะใต้รอยฝุ่น', seriesEN: 'Veiled Traces of Snow', nameTH: 'ตั๋วสิบครั้งเงาหิมะ·III (ปลดล็อกขั้น II)', nameEN: 'Ten-Draw Snow Shadow · III (Unlock II)', thb: 990, usd: 32.99, vip: 1980, val: '500%', limit: 1, snow: 33, perm: 0, polaris: 66 },
+      { id: 'snow-train', seriesTH: 'เงาหิมะใต้รอยฝุ่น', seriesEN: 'Veiled Traces of Snow', nameTH: 'แพ็กเกจเซตอัปเกรด', nameEN: 'Training Set Gift Pack', thb: 300, usd: 9.9, vip: 600, val: '400%', limit: 1, snow: 0, perm: 0, polaris: 20 },
+      { id: 'web-xmas', seriesTH: 'เว็บช็อปเฉพาะ', seriesEN: 'Webshop Exclusive', nameTH: '[คริสต์มาสสุขสันต์] เว็บช็อป (24–31 ธ.ค.)', nameEN: '[Merry Christmas] Webshop Exclusive', thb: 448, usd: 16, vip: 0, val: '400%', limit: 1, snow: 0, perm: 10, polaris: 33 },
+      { id: 'web-1', seriesTH: 'เว็บช็อปเฉพาะ', seriesEN: 'Webshop Exclusive', nameTH: '[เงาหิมะ] เว็บช็อป 1', nameEN: '[Veiled Traces] Webshop Pack 1', thb: 2965, usd: 99.99, vip: 0, val: '420%', limit: 1, snow: 100, perm: 0, polaris: 216 },
+      { id: 'web-2', seriesTH: 'เว็บช็อปเฉพาะ', seriesEN: 'Webshop Exclusive', nameTH: '[เงาหิมะ] เว็บช็อป 2', nameEN: '[Veiled Traces] Webshop Pack 2', thb: 5929, usd: 199.99, vip: 0, val: '420%', limit: 1, snow: 240, perm: 0, polaris: 432 },
+    ];
+
+    let currency = 'THB';
+    const state = {};
+    packs.forEach(p => state[p.id] = { checked: false, qty: 1 });
+
+    function setCurrency(cur) {
+      currency = cur;
+      document.getElementById('btn-thb').classList.toggle('active', cur === 'THB');
+      document.getElementById('btn-usd').classList.toggle('active', cur === 'USD');
+      document.getElementById('lbl-free').textContent = cur === 'THB' ? 'ตั๋วฟรี (สุ่ม):' : 'Free Pulls:';
+      document.getElementById('lbl-total-price').textContent = cur === 'THB' ? 'ยอดรวมราคา (THB)' : 'Total Price (USD)';
+      document.getElementById('lbl-total-vip').textContent = cur === 'THB' ? 'รวม VIP Point (เฉพาะในเกม)' : 'Total VIP Point (In-Game)';
+      document.getElementById('lbl-total-polaris').textContent = cur === 'THB' ? 'รวมดาวเหนือ (Polaris)' : 'Total Polaris';
+      document.getElementById('lbl-avg-cost').textContent = cur === 'THB' ? 'เฉลี่ยราคาต่อ 1 สุ่ม (จากแพ็กที่ซื้อ)' : 'Average USD per Pull';
+      renderTable();
+      updateSummary();
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('table-head');
+      if (currency === 'THB') {
+        thead.innerHTML = `
+          <tr>
+            <th>ซื้อ</th>
+            <th>จำนวน</th>
+            <th>กลุ่มแพ็กเกจ</th>
+            <th>ชื่อแพ็กเกจ (TH)</th>
+            <th>ราคา (บาท)</th>
+            <th>VIP Point</th>
+            <th>คุ้มค่า (%)</th>
+            <th>จำกัด</th>
+            <th>ตั๋วเงาหิมะ (จำกัด)</th>
+            <th>ตั๋วแดง (ถาวร)</th>
+            <th>ดาวเหนือ</th>
+            <th>รวมสุ่ม (ครั้ง)</th>
+            <th>เฉลี่ย บาท/สุ่ม</th>
+          </tr>`;
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th>Buy</th>
+            <th>Qty</th>
+            <th>Package Series</th>
+            <th>Package Name (EN)</th>
+            <th>Price (USD)</th>
+            <th>VIP Point</th>
+            <th>% Value</th>
+            <th>Limit</th>
+            <th>Snow Shadow (Limit)</th>
+            <th>Permanent Ticket</th>
+            <th>Polaris</th>
+            <th>Total Pulls</th>
+            <th>Avg USD/Pull</th>
+          </tr>`;
+      }
+
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      packs.forEach(p => {
+        const st = state[p.id];
+        const totalPulls = p.snow + p.perm + (p.polaris / 6);
+        const price = currency === 'THB' ? p.thb : p.usd;
+        const avg = (price / totalPulls).toFixed(2);
+        const priceStr = currency === 'THB' ? `฿${p.thb.toLocaleString()}` : `$${p.usd.toFixed(2)}`;
+        const avgStr = currency === 'THB' ? `${avg} ฿` : `$${avg}`;
+        const vipStr = p.vip > 0 ? p.vip.toLocaleString() : `<span class="vip-zero">ไม่นับ (Web)</span>`;
+
+        const tr = document.createElement('tr');
+        if (st.checked) tr.classList.add('selected');
+        tr.innerHTML = `
+          <td><input type="checkbox" ${st.checked ? 'checked' : ''} onchange="togglePack('${p.id}', this.checked)"></td>
+          <td><input type="number" class="qty-input" min="1" max="${p.limit}" value="${st.qty}" onchange="changeQty('${p.id}', this.value)"></td>
+          <td class="series">${currency === 'THB' ? p.seriesTH : p.seriesEN}</td>
+          <td class="left">${currency === 'THB' ? p.nameTH : p.nameEN}</td>
+          <td><strong>${priceStr}</strong></td>
+          <td>${vipStr}</td>
+          <td><span class="val-badge">${p.val}</span></td>
+          <td>${p.limit}</td>
+          <td>${p.snow}</td>
+          <td>${p.perm}</td>
+          <td>${p.polaris}</td>
+          <td><strong>${totalPulls.toFixed(2)}</strong></td>
+          <td>${avgStr}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function togglePack(id, checked) {
+      state[id].checked = checked;
+      renderTable();
+      updateSummary();
+    }
+
+    function changeQty(id, val) {
+      const p = packs.find(x => x.id === id);
+      let n = parseInt(val) || 1;
+      if (n < 1) n = 1;
+      if (n > p.limit) n = p.limit;
+      state[id].qty = n;
+      state[id].checked = true;
+      renderTable();
+      updateSummary();
+    }
+
+    function selectAll(checked) {
+      packs.forEach(p => state[p.id].checked = checked);
+      renderTable();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let sumPrice = 0, sumVip = 0, sumPolaris = 0, paidPulls = 0;
+      const freePulls = parseFloat(document.getElementById('free-pulls').value) || 0;
+
+      packs.forEach(p => {
+        const st = state[p.id];
+        if (st.checked) {
+          sumPrice += (currency === 'THB' ? p.thb : p.usd) * st.qty;
+          sumVip += p.vip * st.qty;
+          sumPolaris += p.polaris * st.qty;
+          paidPulls += (p.snow + p.perm + (p.polaris / 6)) * st.qty;
+        }
+      });
+
+      const totalPulls = paidPulls + freePulls;
+      const avg = paidPulls > 0 ? (sumPrice / paidPulls).toFixed(2) : '0.00';
+
+      document.getElementById('lbl-total-pulls').textContent = currency === 'THB'
+        ? `รวมจำนวนสุ่มทั้งหมด (รวมฟรี ${freePulls})`
+        : `Total Pulls (incl. ${freePulls} free)`;
+      document.getElementById('sum-price').textContent = currency === 'THB' ? `฿${sumPrice.toLocaleString()}` : `$${sumPrice.toFixed(2)}`;
+      document.getElementById('sum-vip').textContent = sumVip.toLocaleString();
+      document.getElementById('sum-polaris').textContent = sumPolaris.toLocaleString();
+      document.getElementById('sum-pulls').textContent = `${totalPulls.toFixed(2)} ${currency === 'THB' ? 'ครั้ง' : 'pulls'}`;
+      document.getElementById('avg-cost').textContent = currency === 'THB' ? `${avg} ฿` : `$${avg}`;
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById('prompt-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => btn.textContent = 'คัดลอก Prompt', 2000);
+      });
+    }
+
+    renderTable();
+    updateSummary();
+  </script>
+</body>
+</html>
